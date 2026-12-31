@@ -1,5 +1,5 @@
 // The app arrives as one locked file. It is unlocked once, with the key from the private link, and kept on this device.
-const V='et-32d3b2b701',PACK='pack-32d3b2b701.bin';
+const V='et-a3c7aae671',PACK='pack-a3c7aae671.bin';
 const at=f=>new URL(f,self.registration.scope).href;
 const T={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',png:'image/png',woff2:'font/woff2'};
 async function unpack(){const k=await (await caches.open('etkey')).match(at('key'));if(!k)throw new Error('no key');
