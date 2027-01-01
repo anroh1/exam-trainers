@@ -7,7 +7,8 @@ const h=(location.hash.match(/^#([\w-]{43})$/)||[])[1],k=h||LS('et-key'),ios=/iP
 function paste(t){m.innerHTML='<p></p><input id="l" aria-label="Your private link" autocomplete="off" placeholder="Paste your private link"><button>Open</button>';m.firstChild.textContent=t;m.querySelector('button').onclick=()=>{const x=(m.querySelector('#l').value.trim().match(RE)||[])[0];if(x)go(x);else m.firstChild.textContent="That isn't the full link."}}
 async function go(k){m.textContent='Downloading, first time only…';try{LS('et-key',k);await (await caches.open('etkey')).put(new URL('key',location.href.split('#')[0]).href,new Response(k));
   const r=await navigator.serviceWorker.register('sw.js'),w=r.installing||r.waiting||r.active;
-  if(w.state!=='activated')await new Promise((ok,no)=>{const f=()=>w.state==='activated'?ok():w.state==='redundant'&&no();w.addEventListener('statechange',f);f()});location.reload()}
+  if(w.state==='activated'){if(sessionStorage.et)throw 0;sessionStorage.et=1;await new Promise((ok,no)=>{const c=new MessageChannel;c.port1.onmessage=e=>e.data?ok():no();setTimeout(no,12e4);w.postMessage('fill',[c.port2])})}   // the worker is there but its files are gone
+  else await new Promise((ok,no)=>{const f=()=>w.state==='activated'?ok():w.state==='redundant'&&no();w.addEventListener('statechange',f);f()});location.reload()}
   catch(e){paste("Couldn't open it. Check your connection and that you used the full link.")}}
 if(!k)paste('Open this from your private link.');else if(ios&&!home&&h){m.innerHTML='<p>Tap <b>Share</b>, then <b>Add to Home Screen</b>.</p><button>Use it in Safari instead</button>';m.querySelector('button').onclick=()=>go(k)}else go(k);
 </script></body></html>

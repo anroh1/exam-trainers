@@ -1,6 +1,6 @@
 // The app arrives as two locked files: the app itself, and its pictures and fonts, which rarely change and carry over between versions.
 // Each is unlocked once, with the key from the private link, and kept on this device.
-const V='et-5a9922c83d',PACK='pack-5a9922c83d.bin',M='etm-32049488e4',MPACK='media-32049488e4.bin',OLD=k=>/^etm?-/.test(k)&&k!==V&&k!==M;   // other apps share this address: only et-* and etm-* are ours
+const V='et-0c1892f28f',PACK='pack-0c1892f28f.bin',M='etm-32049488e4',MPACK='media-32049488e4.bin',OLD=k=>/^etm?-/.test(k)&&k!==V&&k!==M;   // other apps share this address: only et-* and etm-* are ours
 const at=f=>new URL(f,self.registration.scope).href,DONE=at('all-here');
 const T={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',png:'image/webp',woff2:'font/woff2'};   // the pictures are WebP inside, under their old names
 async function unpack(file,name){const c=await caches.open(name);if(await c.match(DONE))return;
@@ -11,6 +11,6 @@ async function unpack(file,name){const c=await caches.open(name);if(await c.matc
   let o=4+n;await Promise.all(L.map(([f,len])=>{const x=new Uint8Array(d,o,len);o+=len;return c.put(at(f),new Response(x,{headers:{'Content-Type':T[f.split('.').pop()]||'application/octet-stream'}}))}));await c.put(DONE,new Response(''))}
 self.addEventListener('install',e=>e.waitUntil(Promise.all([unpack(PACK,V),unpack(MPACK,M)]).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(OLD).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('message',e=>{if(e.data==='ver'&&e.source)e.source.postMessage({ver:V})});
+self.addEventListener('message',e=>{if(e.data==='fill'&&e.ports[0]){const p=e.ports[0],f=(x,n)=>caches.delete(n).then(()=>unpack(x,n));e.waitUntil(caches.match(at('app.html'),{cacheName:V}).then(r=>r||Promise.all([f(PACK,V),f(MPACK,M)])).then(()=>p.postMessage(1),()=>p.postMessage(0)));return}if(e.data==='ver'&&e.source)e.source.postMessage({ver:V})});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||!u.href.startsWith(at('./')))return;const f=e.request.mode==='navigate'?at('app.html'):u.origin+u.pathname,get=n=>caches.match(f,{cacheName:n});
   e.respondWith(get(V).then(r=>r||get(M)).then(r=>r||fetch(e.request)))});
