@@ -1,6 +1,6 @@
 // The app arrives as two locked files: the app itself, and its pictures and fonts, which rarely change and carry over between versions.
 // Each is unlocked once, with the key from the private link, and kept on this device.
-const V='et-c77fa352da',PACK='pack-c77fa352da.bin',M='etm-14273d8a4a',MPACK='media-14273d8a4a.bin',OLD=k=>/^etm?-/.test(k)&&k!==V&&k!==M;   // other apps share this address: only et-* and etm-* are ours
+const V='et-679237935c',PACK='pack-679237935c.bin',M='etm-14273d8a4a',MPACK='media-14273d8a4a.bin',OLD=k=>/^etm?-/.test(k)&&k!==V&&k!==M;   // other apps share this address: only et-* and etm-* are ours
 const at=f=>new URL(f,self.registration.scope).href,DONE=at('all-here');
 const T={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',png:'image/webp',woff2:'font/woff2'};   // the pictures are WebP inside, under their old names
 async function unpack(file,name){const c=await caches.open(name);if(await c.match(DONE))return;
